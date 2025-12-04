@@ -1,0 +1,9 @@
+{
+  "name": "codebuild-sample",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test/sample.test.js"
+  }
+}
+

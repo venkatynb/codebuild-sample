@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing dependencies..."
+      - npm ci || true   # no dependencies now, but safe for future
+  pre_build:
+    commands:
+      - echo "Pre-build step (optional)"
+  build:
+    commands:
+      - echo "Running tests..."
+      - npm test
+  post_build:
+    commands:
+      - echo "Packaging artifact"
+      - mkdir -p output
+      - cp -r index.js package.json output/
+artifacts:
+  files:
+    - output/**
+
